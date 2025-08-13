@@ -1,9 +1,13 @@
-import { Module } from '@nestjs/common';
-import { FlowersModule } from './flowers/flowers.module';
+import {MiddlewareConsumer, Module, NestModule} from '@nestjs/common';
+import {FlowersModule} from './flowers/flowers.module';
+import {LoggerMiddleware} from "./conception/middleware";
 
 @Module({
-  imports: [FlowersModule],
-  controllers: [],
-  providers: [],
+    imports: [FlowersModule],
 })
-export class AppModule {}
+
+export class AppModule implements NestModule {
+    configure(consumer: MiddlewareConsumer) {
+        consumer.apply(LoggerMiddleware).forRoutes('flowers');
+    }
+}
