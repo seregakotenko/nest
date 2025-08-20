@@ -1,25 +1,20 @@
 import {Injectable} from '@nestjs/common';
+import {PrismaService} from "src/prisma.service";
+import {Flower} from "@prisma/client";
+import {CreatedFlowerDto} from "./flowers.dto";
 
 @Injectable()
 export class FlowersService {
+    constructor(private readonly prisma: PrismaService) {
+    }
 
     findAll() {
-        return [
-            {
-                name: 'Rose',
-                color: 'Red',
-                price: 5,
-            },
-            {
-                name: 'Lily',
-                color: 'white',
-                price: 6,
-            },
-            {
-                name: 'Tulip',
-                color: 'Yellow',
-                price: 7,
-            },
-        ];
+        return this.prisma.flower.findMany()
+    }
+
+    create(dto: CreatedFlowerDto) {
+        return this.prisma.flower.create({
+            data: dto,
+        });
     }
 }
